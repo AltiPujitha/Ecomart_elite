@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart & Checkout - EcoMart Elite</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Complete your sustainable shopping journey with our impact-focused checkout experience. See your environmental contribution in real-time." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fecomartel6229back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-background text-text-primary">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-natural sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="homepage.html" class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-primary" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-bold text-primary">EcoMart Elite</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="homepage.html" class="text-text-secondary hover:text-primary transition-quick px-3 py-2 rounded-md text-sm">Home</a>
+                        <a href="product_discovery.html" class="text-text-secondary hover:text-primary transition-quick px-3 py-2 rounded-md text-sm">Shop</a>
+                        <a href="brand_story_hub.html" class="text-text-secondary hover:text-primary transition-quick px-3 py-2 rounded-md text-sm">Our Story</a>
+                        <a href="user_account_dashboard.html" class="text-text-secondary hover:text-primary transition-quick px-3 py-2 rounded-md text-sm">Account</a>
+                    </div>
+                </div>
+
+                <!-- Right Side Actions -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-text-secondary hover:text-primary transition-quick">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                    <a href="user_account_dashboard.html" class="text-text-secondary hover:text-primary transition-quick">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                    </a>
+                    <a href="shopping_cart_checkout.html" class="relative text-primary font-semibold transition-quick">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 11-4 0v-6m4 0V9a2 2 0 10-4 0v4.01"/>
+                        </svg>
+                        <span class="absolute -top-2 -right-2 bg-accent text-primary text-xs rounded-full h-5 w-5 flex items-center justify-center font-semibold">3</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-text-secondary hover:text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Progress Indicator -->
+    <section class="bg-surface py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-center space-x-8">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <span class="text-primary font-semibold">Cart</span>
+                </div>
+                <div class="w-16 h-0.5 bg-primary"></div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                        <span class="text-white font-semibold text-sm">2</span>
+                    </div>
+                    <span class="text-primary font-semibold">Checkout</span>
+                </div>
+                <div class="w-16 h-0.5 bg-border"></div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-border rounded-full flex items-center justify-center">
+                        <span class="text-text-secondary font-semibold text-sm">3</span>
+                    </div>
+                    <span class="text-text-secondary">Confirmation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Cart Items Section -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Impact Summary Card -->
+                <div class="card bg-gradient-to-r from-primary-50 to-accent-50 border-primary-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-primary">Your Impact Celebration</h2>
+                        <div class="bg-success-100 text-success-700 px-3 py-1 rounded-full text-sm font-semibold">
+                            🌱 Positive Impact
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary mb-1" id="carbon-saved">12.4</div>
+                            <p class="text-text-secondary text-sm">kg CO₂ Saved</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary mb-1" id="trees-equivalent">3</div>
+                            <p class="text-text-secondary text-sm">Trees Planted Equivalent</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary mb-1" id="plastic-avoided">850g</div>
+                            <p class="text-text-secondary text-sm">Plastic Avoided</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Items -->
+                <div class="space-y-4">
+                    <h2 class="text-2xl font-bold text-primary">Shopping Cart (3 items)</h2>
+                    
+                    <!-- Cart Item 1 -->
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="w-full md:w-32 h-32 overflow-hidden rounded-lg">
+                                <img src="https://images.pexels.com/photos/6621462/pexels-photo-6621462.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Bamboo Kitchen Set" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            </div>
+                            <div class="flex-1 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-primary">Bamboo Kitchen Essentials Set</h3>
+                                        <p class="text-text-secondary text-sm">Sustainable bamboo utensils and cutting board</p>
+                                        <div class="flex items-center space-x-2 mt-2">
+                                            <div class="bg-success-100 text-success-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                                95% Sustainable
+                                            </div>
+                                            <span class="text-xs text-text-secondary">• Carbon Neutral Shipping</span>
+                                        </div>
+                                    </div>
+                                    <button class="text-text-secondary hover:text-error transition-quick">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-sm text-text-secondary">Qty:</span>
+                                        <div class="flex items-center space-x-2">
+                                            <button class="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-surface transition-quick" onclick="updateQuantity('item1', -1)">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                                </svg>
+                                            </button>
+                                            <span class="w-8 text-center font-semibold" id="qty-item1">1</span>
+                                            <button class="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-surface transition-quick" onclick="updateQuantity('item1', 1)">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-lg font-bold text-primary">$89.99</div>
+                                        <div class="text-sm text-text-secondary line-through">$119.99</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart Item 2 -->
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="w-full md:w-32 h-32 overflow-hidden rounded-lg">
+                                <img src="https://images.pixabay.com/photo/2020/05/18/16/17/social-media-5187243_1280.png?auto=compress&cs=tinysrgb&w=300" alt="Organic Skincare Bundle" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            </div>
+                            <div class="flex-1 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-primary">Organic Skincare Bundle</h3>
+                                        <p class="text-text-secondary text-sm">Natural face cleanser, moisturizer & serum</p>
+                                        <div class="flex items-center space-x-2 mt-2">
+                                            <div class="bg-success-100 text-success-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                                92% Sustainable
+                                            </div>
+                                            <span class="text-xs text-text-secondary">• Plastic-Free Packaging</span>
+                                        </div>
+                                    </div>
+                                    <button class="text-text-secondary hover:text-error transition-quick">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-sm text-text-secondary">Qty:</span>
+                                        <div class="flex items-center space-x-2">
+                                            <button class="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-surface transition-quick" onclick="updateQuantity('item2', -1)">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                                </svg>
+                                            </button>
+                                            <span class="w-8 text-center font-semibold" id="qty-item2">2</span>
+                                            <button class="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-surface transition-quick" onclick="updateQuantity('item2', 1)">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-lg font-bold text-primary">$134.98</div>
+                                        <div class="text-sm text-text-secondary">$67.49 each</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart Item 3 -->
+                    <div class="card">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="w-full md:w-32 h-32 overflow-hidden rounded-lg">
+                                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=300&auto=format&fit=crop" alt="Eco-Friendly Tote Bag" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            </div>
+                            <div class="flex-1 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-primary">Eco-Friendly Canvas Tote</h3>
+                                        <p class="text-text-secondary text-sm">Organic cotton canvas with reinforced handles</p>
+                                        <div class="flex items-center space-x-2 mt-2">
+                                            <div class="bg-success-100 text-success-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                                89% Sustainable
+                                            </div>
+                                            <span class="text-xs text-text-secondary">• Fair Trade Certified</span>
+                                        </div>
+                                    </div>
+                                    <button class="text-text-secondary hover:text-error transition-quick">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-sm text-text-secondary">Qty:</span>
+                                        <div class="flex items-center space-x-2">
+                                            <button class="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-surface transition-quick" onclick="updateQuantity('item3', -1)">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                                </svg>
+                                            </button>
+                                            <span class="w-8 text-center font-semibold" id="qty-item3">1</span>
+                                            <button class="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-surface transition-quick" onclick="updateQuantity('item3', 1)">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-lg font-bold text-primary">$24.99</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promotional Section -->
+                <div class="space-y-4">
+                    <!-- Bundle Discount -->
+                    <div class="card bg-accent-50 border-accent-200">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-accent-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-accent-700" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-primary">Sustainable Living Bundle Discount</h3>
+                                <p class="text-text-secondary text-sm">Save 15% when you add 2+ home essentials to your cart</p>
+                            </div>
+                            <button class="btn-accent text-sm px-4 py-2">
+                                Add Bundle
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Referral Rewards -->
+                    <div class="card bg-primary-50 border-primary-200">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-primary">Refer a Friend, Plant a Tree</h3>
+                                <p class="text-text-secondary text-sm">Share your impact and earn $10 credit for each friend who joins</p>
+                            </div>
+                            <button class="btn-secondary text-sm px-4 py-2">
+                                Share Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue Shopping -->
+                <div class="text-center py-4">
+                    <a href="product_discovery.html" class="text-primary hover:text-primary-700 font-semibold transition-quick">
+                        ← Continue Shopping
+                    </a>
+                </div>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24 space-y-6">
+                    <!-- Order Summary -->
+                    <div class="card">
+                        <h3 class="text-xl font-bold text-primary mb-4">Order Summary</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Subtotal (3 items)</span>
+                                <span class="font-semibold">$249.96</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Bundle Discount</span>
+                                <span class="text-success font-semibold">-$37.49</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Shipping</span>
+                                <span class="text-success font-semibold">Free</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Tax</span>
+                                <span class="font-semibold">$17.02</span>
+                            </div>
+                            <div class="border-t border-border pt-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-primary">Total</span>
+                                    <span class="text-2xl font-bold text-primary">$229.49</span>
+                                </div>
+                                <p class="text-sm text-success mt-1">You saved $37.49!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Options -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold text-primary mb-4">Shipping Options</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="shipping" value="carbon-neutral" class="text-primary" checked />
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="font-semibold">Carbon Neutral Delivery</span>
+                                        <div class="bg-success-100 text-success-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                            🌱 Free
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">5-7 business days • Offset included</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="shipping" value="express" class="text-primary" />
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-semibold">Express Delivery</span>
+                                        <span class="font-semibold">$12.99</span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">2-3 business days • Carbon offset +$2</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Packaging Options -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold text-primary mb-4">Eco-Friendly Packaging</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="packaging" value="minimal" class="text-primary" checked />
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="font-semibold">Minimal Packaging</span>
+                                        <div class="bg-success-100 text-success-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                            Recommended
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">Recyclable materials only</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="packaging" value="gift" class="text-primary" />
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-semibold">Gift Packaging</span>
+                                        <span class="font-semibold">$4.99</span>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">Sustainable gift wrap & card</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Plant a Tree Add-on -->
+                    <div class="card bg-success-50 border-success-200">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-10 h-10 bg-success-100 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-success-700" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-success-800">Plant a Tree with Your Order</h3>
+                                <p class="text-success-700 text-sm">Add $3 to plant a tree and amplify your impact</p>
+                            </div>
+                        </div>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox" class="text-success-600" id="plant-tree" />
+                            <span class="text-success-800 font-semibold">Yes, plant a tree (+$3.00)</span>
+                        </label>
+                    </div>
+
+                    <!-- Checkout Button -->
+                    <button class="btn-primary w-full text-lg py-4" onclick="proceedToCheckout()">
+                        Proceed to Checkout
+                    </button>
+
+                    <!-- Trust Signals -->
+                    <div class="text-center space-y-2">
+                        <div class="flex items-center justify-center space-x-4">
+                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=40&h=40&auto=format&fit=crop" alt="SSL Secure" class="w-8 h-8" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=40&h=40&auto=format&fit=crop" alt="Money Back Guarantee" class="w-8 h-8" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        </div>
+                        <p class="text-xs text-text-secondary">Secure checkout • 30-day returns • Carbon neutral shipping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between p-6 border-b border-border">
+                    <h2 class="text-2xl font-bold text-primary">Secure Checkout</h2>
+                    <button onclick="closeCheckout()" class="text-text-secondary hover:text-primary transition-quick">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="p-6 space-y-6">
+                    <!-- Contact Information -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-primary">Contact Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="email" placeholder="Email address" class="input-field" />
+                            <input type="tel" placeholder="Phone number" class="input-field" />
+                        </div>
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" class="text-primary" />
+                            <span class="text-sm text-text-secondary">Keep me updated on sustainable products and impact stories</span>
+                        </label>
+                    </div>
+
+                    <!-- Shipping Address -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-primary">Shipping Address</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="First name" class="input-field" />
+                            <input type="text" placeholder="Last name" class="input-field" />
+                        </div>
+                        <input type="text" placeholder="Address" class="input-field" />
+                        <input type="text" placeholder="Apartment, suite, etc. (optional)" class="input-field" />
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <input type="text" placeholder="City" class="input-field" />
+                            <select class="input-field">
+                                <option>State</option>
+                                <option>California</option>
+                                <option>New York</option>
+                                <option>Texas</option>
+                            </select>
+                            <input type="text" placeholder="ZIP code" class="input-field" />
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-primary">Payment Method</h3>
+                        
+                        <!-- Digital Wallets -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button class="flex items-center justify-center space-x-2 border border-border rounded-lg py-3 hover:bg-surface transition-quick">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                                </svg>
+                                <span class="font-semibold">Apple Pay</span>
+                            </button>
+                            <button class="flex items-center justify-center space-x-2 border border-border rounded-lg py-3 hover:bg-surface transition-quick">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                                </svg>
+                                <span class="font-semibold">Google Pay</span>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-1 h-px bg-border"></div>
+                            <span class="text-text-secondary text-sm">or</span>
+                            <div class="flex-1 h-px bg-border"></div>
+                        </div>
+
+                        <!-- Credit Card -->
+                        <div class="space-y-4">
+                            <input type="text" placeholder="Card number" class="input-field" />
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="text" placeholder="MM / YY" class="input-field" />
+                                <input type="text" placeholder="CVC" class="input-field" />
+                            </div>
+                            <input type="text" placeholder="Name on card" class="input-field" />
+                        </div>
+
+                        <!-- Buy Now Pay Later -->
+                        <div class="border border-border rounded-lg p-4">
+                            <div class="flex items-center space-x-3">
+                                <input type="radio" name="payment" value="klarna" class="text-primary" />
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="font-semibold">Pay in 4 with Klarna</span>
+                                        <div class="bg-accent-100 text-accent-700 px-2 py-1 rounded-full text-xs font-semibold">
+                                            Interest-free
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-text-secondary">4 payments of $57.37. No interest, no fees.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary in Modal -->
+                    <div class="bg-surface rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-primary">Order Total</span>
+                            <span class="text-xl font-bold text-primary">$232.49</span>
+                        </div>
+                        <p class="text-sm text-text-secondary">Including tree planting (+$3.00)</p>
+                    </div>
+
+                    <!-- Complete Order Button -->
+                    <button class="btn-primary w-full text-lg py-4" onclick="completeOrder()">
+                        Complete Order
+                    </button>
+
+                    <!-- Guest Checkout Option -->
+                    <div class="text-center">
+                        <p class="text-sm text-text-secondary mb-2">Don't have an account?</p>
+                        <button class="text-primary hover:text-primary-700 font-semibold text-sm transition-quick">
+                            Continue as Guest
+                        </button>
+                        <span class="text-text-secondary text-sm mx-2">or</span>
+                        <a href="user_account_dashboard.html" class="text-primary hover:text-primary-700 font-semibold text-sm transition-quick">
+                            Create Account for Impact Tracking
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary-800 text-white py-16 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-accent" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L8 8v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V8l-8-6z"/>
+                            <circle cx="16" cy="12" r="3" fill="white"/>
+                        </svg>
+                        <span class="text-xl font-bold">EcoMart Elite</span>
+                    </div>
+                    <p class="text-primary-200">
+                        Luxury without compromise. Where premium meets purpose for a sustainable future.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-accent transition-quick">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-accent transition-quick">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-primary-300 hover:text-accent transition-quick">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="product_discovery.html" class="text-primary-200 hover:text-accent transition-quick">Shop All</a></li>
+                        <li><a href="brand_story_hub.html" class="text-primary-200 hover:text-accent transition-quick">Our Story</a></li>
+                        <li><a href="user_account_dashboard.html" class="text-primary-200 hover:text-accent transition-quick">My Account</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-accent transition-quick">Sustainability</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Care -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold">Customer Care</h3>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-accent transition-quick">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-accent transition-quick">Shipping Info</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-accent transition-quick">Returns</a></li>
+                        <li><a href="javascript:void(0)" class="text-primary-200 hover:text-accent transition-quick">Size Guide</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold">Get in Touch</h3>
+                    <div class="space-y-2 text-primary-200">
+                        <p>📧 hello@ecomartelite.com</p>
+                        <p>📞 1-800-ECO-MART</p>
+                        <p>🕒 Mon-Fri: 9AM-6PM EST</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-primary-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-primary-300 text-sm">
+                    © 2025 EcoMart Elite. All Rights Reserved.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="javascript:void(0)" class="text-primary-300 hover:text-accent text-sm transition-quick">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="text-primary-300 hover:text-accent text-sm transition-quick">Terms of Service</a>
+                    <a href="javascript:void(0)" class="text-primary-300 hover:text-accent text-sm transition-quick">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quantity update functionality
+        function updateQuantity(itemId, change) {
+            const qtyElement = document.getElementById(`qty-${itemId}`);
+            let currentQty = parseInt(qtyElement.textContent);
+            let newQty = Math.max(1, currentQty + change);
+            qtyElement.textContent = newQty;
+            
+            // Update impact metrics based on quantity changes
+            updateImpactMetrics();
+        }
+
+        // Update impact metrics
+        function updateImpactMetrics() {
+            // Simulate real-time impact calculation
+            const carbonSaved = document.getElementById('carbon-saved');
+            const treesEquivalent = document.getElementById('trees-equivalent');
+            const plasticAvoided = document.getElementById('plastic-avoided');
+            
+            // Get current quantities
+            const qty1 = parseInt(document.getElementById('qty-item1').textContent);
+            const qty2 = parseInt(document.getElementById('qty-item2').textContent);
+            const qty3 = parseInt(document.getElementById('qty-item3').textContent);
+            
+            // Calculate impact based on quantities
+            const totalCarbon = (qty1 * 4.2) + (qty2 * 3.8) + (qty3 * 1.6);
+            const totalTrees = Math.ceil(totalCarbon / 4.2);
+            const totalPlastic = (qty1 * 250) + (qty2 * 400) + (qty3 * 100);
+            
+            carbonSaved.textContent = totalCarbon.toFixed(1);
+            treesEquivalent.textContent = totalTrees;
+            plasticAvoided.textContent = totalPlastic + 'g';
+        }
+
+        // Proceed to checkout
+        function proceedToCheckout() {
+            document.getElementById('checkout-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close checkout modal
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Complete order
+        function completeOrder() {
+            // Simulate order processing
+            alert('Order completed successfully! You will receive a confirmation email with your impact report.');
+            closeCheckout();
+            
+            // Redirect to account dashboard or confirmation page
+            setTimeout(() => {
+                window.location.href = 'user_account_dashboard.html';
+            }, 1000);
+        }
+
+        // Plant a tree checkbox handler
+        document.getElementById('plant-tree').addEventListener('change', function() {
+            const total = document.querySelector('.text-2xl.font-bold.text-primary');
+            if (this.checked) {
+                total.textContent = '$232.49';
+            } else {
+                total.textContent = '$229.49';
+            }
+        });
+
+        // Initialize impact metrics on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateImpactMetrics();
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('checkout-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCheckout();
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
